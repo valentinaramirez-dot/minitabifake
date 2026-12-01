@@ -1,53 +1,110 @@
-/* Estilos de la pestaña de administradora (azul, como el chat).
+/* Estilos de la pestaña de conversaciones, tipo panel de chat (azul).
    Va en: src\app\admin\admin.module.css */
 
 .pagina {
   min-height: 100vh;
-  padding: 24px 16px;
+  padding: 16px;
   background: #eaf2fd;
   font-family: system-ui, sans-serif;
   color: #1f2d3d;
 }
 
-.panel { max-width: 860px; margin: 0 auto; }
-
-.cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.cabecera h1 { font-size: 22px; margin: 0; }
-
-.salir {
-  border: none; border-radius: 999px; padding: 8px 18px;
-  background: #3b7dd8; color: #fff; font-weight: 600; cursor: pointer; text-decoration: none;
+.panel {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: calc(100vh - 32px);
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 16px;
 }
 
-.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0; }
-.tarjetas div {
-  background: #fff; border-radius: 16px; padding: 14px 16px;
+/* ---------- Lista de la izquierda ---------- */
+.lista {
+  background: #fff;
+  border-radius: 16px;
+  overflow-y: auto;
   box-shadow: 0 4px 14px rgba(40, 90, 170, 0.1);
+}
+.listaCabecera {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px; background: #fff; border-bottom: 1px solid #e3ecf8;
+}
+.listaCabecera span {
+  background: #3b7dd8; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 13px;
+}
+
+.item {
+  display: flex; gap: 12px; padding: 14px 16px;
+  border-bottom: 1px solid #eef3fa; border-left: 4px solid transparent;
+  text-decoration: none; color: inherit;
+}
+.item:hover { background: #f4f8fe; }
+.itemActivo { background: #e3eefb; border-left-color: #3b7dd8; }
+
+.avatar {
+  flex: none; width: 42px; height: 42px; border-radius: 50%;
+  background: #e3eefb; display: grid; place-items: center; font-size: 22px;
+}
+.itemTexto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.itemFila { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.itemFila small { opacity: 0.65; flex: none; }
+.preview { opacity: 0.75; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge {
+  flex: none; background: #d9534f; color: #fff; border-radius: 999px;
+  font-size: 12px; padding: 1px 8px; font-weight: 600;
+}
+.etiqueta {
+  align-self: flex-start; font-size: 12px; background: #eef3fa;
+  border-radius: 999px; padding: 2px 10px; opacity: 0.85;
+}
+
+/* ---------- Chat de la derecha ---------- */
+.chat {
+  background: #fff; border-radius: 16px; overflow: hidden;
   display: flex; flex-direction: column;
+  box-shadow: 0 4px 14px rgba(40, 90, 170, 0.1);
 }
-.tarjetas strong { font-size: 28px; color: #3b7dd8; }
-.tarjetas span { font-size: 14px; opacity: 0.75; }
-.tarjetas .alerta strong { color: #d9534f; }
-
-.filtros { display: flex; gap: 8px; margin-bottom: 14px; }
-.filtros a {
-  padding: 6px 14px; border-radius: 999px; text-decoration: none;
-  background: #fff; color: #3b7dd8; border: 1px solid #c2d6f0; font-size: 14px;
+.chatCabecera {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  background: #3b7dd8; color: #fff;
 }
-.filtros a.activo { background: #3b7dd8; color: #fff; border-color: #3b7dd8; }
-
-.lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.lista li {
-  background: #fff; border-radius: 14px; padding: 12px 16px;
-  border-left: 5px solid #3b7dd8;
+.chatCabecera div { display: flex; flex-direction: column; flex: 1; }
+.chatCabecera small { opacity: 0.85; }
+.chatCabecera .avatar { background: #fff; }
+.irAlChat {
+  color: #3b7dd8; background: #fff; text-decoration: none; font-weight: 600;
+  border-radius: 999px; padding: 6px 14px; font-size: 14px;
 }
-.lista li.noEntendida { border-left-color: #d9534f; background: #fff6f5; }
 
-.meta { display: flex; justify-content: space-between; font-size: 13px; opacity: 0.8; margin-bottom: 6px; }
-.ok { color: #2e8b57; font-weight: 600; }
-.mal { color: #d9534f; font-weight: 600; }
+.mensajes {
+  flex: 1; overflow-y: auto; padding: 20px;
+  background: #f2f6fc;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.par { display: flex; flex-direction: column; gap: 8px; }
 
-.pregunta { margin: 0 0 6px; font-weight: 600; }
-.respuesta { margin: 0; white-space: pre-line; font-size: 14px; opacity: 0.85; }
+.vecino, .bot {
+  max-width: 75%; padding: 10px 14px; border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.vecino p, .bot p { margin: 0; white-space: pre-line; line-height: 1.45; }
+.vecino small, .bot small { display: block; text-align: right; font-size: 11px; opacity: 0.6; margin-top: 4px; }
 
-.vacio, .nota { text-align: center; opacity: 0.7; font-size: 14px; }
+.vecino { align-self: flex-start; background: #fff; border-top-left-radius: 4px; }
+.bot { align-self: flex-end; background: #d7e7fb; border-top-right-radius: 4px; }
+.botNoEntendio { background: #fde3e2; }
+
+.enviadoPor { display: block; font-size: 12px; font-weight: 600; color: #3b7dd8; margin-bottom: 4px; }
+.botNoEntendio .enviadoPor { color: #d9534f; }
+
+.vacio { text-align: center; opacity: 0.7; margin-top: 20vh; }
+
+/* ---------- Celular: una columna abajo de la otra ---------- */
+@media (max-width: 760px) {
+  .panel { grid-template-columns: 1fr; height: auto; }
+  .lista { max-height: 40vh; }
+  .chat { min-height: 70vh; }
+  .vecino, .bot { max-width: 90%; }
+}
+

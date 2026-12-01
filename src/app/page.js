@@ -8,9 +8,26 @@ import styles from "./page.module.css";
 
 // El "cerebro" ahora está en el cocinero (/api/consulta).
 // La moza solo lleva tu pregunta a la cocina y te trae la respuesta.
+// Cada visitante recibe un código al azar (su "número de mesa"), que se
+// guarda en su navegador. Así en /admin se pueden agrupar sus mensajes.
+function codigoDeSesion() {
+  try {
+    let codigo = localStorage.getItem("mini-tabi-sesion");
+    if (!codigo) {
+      codigo = Math.random().toString(36).slice(2, 10);
+      localStorage.setItem("mini-tabi-sesion", codigo);
+    }
+    return codigo;
+  } catch {
+    return "sin-guardar";
+  }
+}
+
 async function responder(mensaje) {
   try {
-    const res = await fetch("/api/consulta?q=" + encodeURIComponent(mensaje));
+    const res = await fetch(
+      "/api/consulta?q=" + encodeURIComponent(mensaje) + "&s=" + encodeURIComponent(codigoDeSesion())
+    );
     const datos = await res.json();
     return datos.respuesta;
   } catch {
@@ -54,6 +71,31 @@ export default function Chat() {
             <small>Asistente de práctica</small>
           </div>
         </header>
+
+        <div className={styles.mensajes}>
+          {mensajes.map((m, i) => (
+            <p key={i} className={m.de === "bot" ? styles.bot : styles.vos}>
+              {m.texto}
+            </p>
+          ))}
+          {pensando && <p className={styles.bot}>escribiendo…</p>}
+          <div ref={final} />
+        </div>
+
+        <form onSubmit={enviar} className={styles.barra}>
+          <input
+            value={escrito}
+            onChange={(e) => setEscrito(e.target.value)}
+            placeholder="Escribí tu mensaje…"
+            autoFocus
+          />
+          <button type="submit" disabled={pensando}>Enviar</button>
+        </form>
+      </div>
+    </main>
+  );
+}
+
 
         <div className={styles.mensajes}>
           {mensajes.map((m, i) => (

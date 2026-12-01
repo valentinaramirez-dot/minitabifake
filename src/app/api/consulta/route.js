@@ -141,7 +141,10 @@ export async function GET(request) {
   await connection(); // que busque los datos en cada visita
 
   // Lee la pregunta de la dirección: /api/consulta?q=...
-  const pregunta = new URL(request.url).searchParams.get("q");
+  const url = new URL(request.url);
+  const pregunta = url.searchParams.get("q");
+  // El "número de mesa" del visitante (lo manda la moza). Si no viene, queda vacío.
+  const sesion = (url.searchParams.get("s") || "").slice(0, 40) || null;
   const sql = neon(process.env.DATABASE_URL);
 
   try {
@@ -152,8 +155,8 @@ export async function GET(request) {
     if (pregunta && pregunta.trim()) {
       try {
         await sql`
-          INSERT INTO conversaciones (pregunta, respuesta, entendido)
-          VALUES (${pregunta.trim().slice(0, 500)}, ${respuesta}, ${respuesta !== NO_ENTENDI})`;
+          INSERT INTO conversaciones (sesion, pregunta, respuesta, entendido)
+          VALUES (${sesion}, ${pregunta.trim().slice(0, 500)}, ${respuesta}, ${respuesta !== NO_ENTENDI})`;
       } catch (error) {
         console.error("No pude guardar la conversación:", error);
       }
