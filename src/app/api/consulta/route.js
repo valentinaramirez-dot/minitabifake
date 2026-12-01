@@ -17,9 +17,14 @@ function aparece(texto, palabra) {
   return new RegExp(`\\b${limpiar(palabra).trim()}`).test(texto);
 }
 
-// Cuántas palabras clave de una fila aparecen en el mensaje.
+// Qué tan bien coincide una fila con el mensaje.
+// Suma el largo de cada palabra clave que aparece: así una frase específica
+// como "cuanto debo" pesa más que una palabra suelta como "tasa".
 function puntaje(texto, palabrasClave) {
-  return palabrasClave.split(",").filter((p) => p.trim() && aparece(texto, p)).length;
+  return palabrasClave
+    .split(",")
+    .filter((p) => p.trim() && aparece(texto, p))
+    .reduce((total, p) => total + p.trim().length, 0);
 }
 
 // "2026-12-02" -> "2/12"
@@ -107,7 +112,7 @@ async function responder(mensaje, sql) {
   // --- Estante 6: trámites (el más grande) ---
   const tramites = await sql`SELECT * FROM tramites`;
   const encontrados = tramites
-    .map((f) => ({ ...f, puntos: puntaje(t, f.palabras_clave) + (aparece(t, f.nombre) ? 5 : 0) }))
+    .map((f) => ({ ...f, puntos: puntaje(t, f.palabras_clave) + (aparece(t, f.nombre) ? 20 : 0) }))
     .filter((f) => f.puntos > 0)
     .sort((a, b) => b.puntos - a.puntos);
 
