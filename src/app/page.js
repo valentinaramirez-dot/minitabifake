@@ -96,28 +96,3 @@ export default function Chat() {
   );
 }
 
-
-        <div className={styles.mensajes}>
-          {mensajes.map((m, i) => (
-            <p key={i} className={m.de === "bot" ? styles.bot : styles.vos}>
-              {m.texto}
-            </p>
-          ))}
-          {pensando && <p className={styles.bot}>escribiendo…</p>}
-          <div ref={final} />
-        </div>
-
-        <form onSubmit={enviar} className={styles.barra}>
-          <input
-            value={escrito}
-            onChange={(e) => setEscrito(e.target.value)}
-            placeholder="Escribí tu mensaje…"
-            autoFocus
-          />
-          <button type="submit" disabled={pensando}>Enviar</button>
-        </form>
-      </div>
-    </main>
-  );
-}
-
