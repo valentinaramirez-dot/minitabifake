@@ -1,69 +1,81 @@
-import Image from "next/image";
+"use client";
+// LA MOZA: la página del chat. Toma lo que escribís, se lo lleva al
+// cocinero (/api/consulta) y te muestra lo que él responde.
+// Va en: src\app\page.js (reemplaza la página de bienvenida)
+
+import { useState, useRef, useEffect } from "react";
 import styles from "./page.module.css";
 
-export default function Home() {
+// El "cerebro" ahora está en el cocinero (/api/consulta).
+// La moza solo lleva tu pregunta a la cocina y te trae la respuesta.
+async function responder(mensaje) {
+  try {
+    const res = await fetch("/api/consulta?q=" + encodeURIComponent(mensaje));
+    const datos = await res.json();
+    return datos.respuesta;
+  } catch {
+    return "Uy, no me pude conectar. Probá de nuevo en un rato.";
+  }
+}
+
+export default function Chat() {
+  const [mensajes, setMensajes] = useState([
+    { de: "bot", texto: "¡Hola! Soy Mini Tabi. Preguntame por trámites, farmacias, basura, salud, eventos o teléfonos 🙂" },
+  ]);
+  const [escrito, setEscrito] = useState("");
+  const [pensando, setPensando] = useState(false);
+  const final = useRef(null);
+
+  // Baja solo hasta el último mensaje
+  useEffect(() => {
+    final.current?.scrollIntoView({ behavior: "smooth" });
+  }, [mensajes, pensando]);
+
+  async function enviar(e) {
+    e.preventDefault();
+    const texto = escrito.trim();
+    if (!texto || pensando) return;
+
+    setMensajes((m) => [...m, { de: "vos", texto }]);
+    setEscrito("");
+    setPensando(true);
+    const respuesta = await responder(texto);
+    setMensajes((m) => [...m, { de: "bot", texto: respuesta }]);
+    setPensando(false);
+  }
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className={styles.pagina}>
+      <div className={styles.chat}>
+        <header className={styles.cabecera}>
+          <span className={styles.avatar}>🤖</span>
+          <div>
+            <strong>Mini Tabi</strong>
+            <small>Asistente de práctica</small>
+          </div>
+        </header>
+
+        <div className={styles.mensajes}>
+          {mensajes.map((m, i) => (
+            <p key={i} className={m.de === "bot" ? styles.bot : styles.vos}>
+              {m.texto}
+            </p>
+          ))}
+          {pensando && <p className={styles.bot}>escribiendo…</p>}
+          <div ref={final} />
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        <form onSubmit={enviar} className={styles.barra}>
+          <input
+            value={escrito}
+            onChange={(e) => setEscrito(e.target.value)}
+            placeholder="Escribí tu mensaje…"
+            autoFocus
+          />
+          <button type="submit" disabled={pensando}>Enviar</button>
+        </form>
+      </div>
+    </main>
   );
 }
+

@@ -1,150 +1,92 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
+/* Estilos del chat. Va en: src\app\page.module.css (reemplaza el que vino) */
 
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
+.pagina {
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  padding: 16px;
+  background: #fdf2f6;
+  font-family: system-ui, sans-serif;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
+.chat {
+  width: 100%;
+  max-width: 420px;
+  height: min(640px, calc(100vh - 32px));
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(180, 90, 130, 0.15);
+  overflow: hidden;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #e88aae;
+  color: #ffffff;
+}
+.cabecera div { display: flex; flex-direction: column; }
+.cabecera small { opacity: 0.85; }
+
+.avatar {
+  font-size: 26px;
+  background: #ffffff;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+}
+
+.mensajes {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.bot, .vos {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  max-width: 80%;
+  white-space: pre-line; /* respeta los saltos de línea */
+  line-height: 1.4;
+  color: #3a2a31;
 }
+.bot { background: #f6e3eb; align-self: flex-start; border-bottom-left-radius: 4px; }
+.vos { background: #e88aae; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.barra {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #f3dbe5;
 }
-
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.barra input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #f0c9d9;
+  border-radius: 999px;
+  font-size: 16px;
+  outline: none;
+  color: #3a2a31;
+  background: #ffffff;
 }
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+.barra button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: #e88aae;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
 }
-
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
-}
+.barra button:disabled { opacity: 0.6; }
