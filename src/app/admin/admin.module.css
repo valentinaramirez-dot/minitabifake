@@ -1,0 +1,53 @@
+/* Estilos de la pestaña de administradora (azul, como el chat).
+   Va en: src\app\admin\admin.module.css */
+
+.pagina {
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: #eaf2fd;
+  font-family: system-ui, sans-serif;
+  color: #1f2d3d;
+}
+
+.panel { max-width: 860px; margin: 0 auto; }
+
+.cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cabecera h1 { font-size: 22px; margin: 0; }
+
+.salir {
+  border: none; border-radius: 999px; padding: 8px 18px;
+  background: #3b7dd8; color: #fff; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0; }
+.tarjetas div {
+  background: #fff; border-radius: 16px; padding: 14px 16px;
+  box-shadow: 0 4px 14px rgba(40, 90, 170, 0.1);
+  display: flex; flex-direction: column;
+}
+.tarjetas strong { font-size: 28px; color: #3b7dd8; }
+.tarjetas span { font-size: 14px; opacity: 0.75; }
+.tarjetas .alerta strong { color: #d9534f; }
+
+.filtros { display: flex; gap: 8px; margin-bottom: 14px; }
+.filtros a {
+  padding: 6px 14px; border-radius: 999px; text-decoration: none;
+  background: #fff; color: #3b7dd8; border: 1px solid #c2d6f0; font-size: 14px;
+}
+.filtros a.activo { background: #3b7dd8; color: #fff; border-color: #3b7dd8; }
+
+.lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.lista li {
+  background: #fff; border-radius: 14px; padding: 12px 16px;
+  border-left: 5px solid #3b7dd8;
+}
+.lista li.noEntendida { border-left-color: #d9534f; background: #fff6f5; }
+
+.meta { display: flex; justify-content: space-between; font-size: 13px; opacity: 0.8; margin-bottom: 6px; }
+.ok { color: #2e8b57; font-weight: 600; }
+.mal { color: #d9534f; font-weight: 600; }
+
+.pregunta { margin: 0 0 6px; font-weight: 600; }
+.respuesta { margin: 0; white-space: pre-line; font-size: 14px; opacity: 0.85; }
+
+.vacio, .nota { text-align: center; opacity: 0.7; font-size: 14px; }

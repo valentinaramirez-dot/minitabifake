@@ -38,6 +38,10 @@ function barrioMencionado(texto, filas) {
   return filas.find((f) => aparece(texto, f.barrio));
 }
 
+// La respuesta cuando no reconoce nada. Está en una constante para poder
+// reconocerla después y marcar esa charla como "no entendida".
+const NO_ENTENDI = "No te entendí 😅 Probá con algo como: \"farmacia de turno\", \"basura en Centro\", \"sacar la licencia\", \"eventos\" o \"teléfono de bomberos\".";
+
 async function responder(mensaje, sql) {
   const t = limpiar(mensaje);
   if (!t.trim()) return "Escribime tu consulta 🙂";
@@ -130,7 +134,7 @@ async function responder(mensaje, sql) {
   }
 
   // --- No encontró nada ---
-  return "No te entendí 😅 Probá con algo como: \"farmacia de turno\", \"basura en Centro\", \"sacar la licencia\", \"eventos\" o \"teléfono de bomberos\".";
+  return NO_ENTENDI;
 }
 
 export async function GET(request) {
@@ -142,6 +146,19 @@ export async function GET(request) {
 
   try {
     const respuesta = await responder(pregunta, sql);
+
+    // EL CUADERNO: anota cada charla en la tabla "conversaciones".
+    // Si anotar falla, igual le contesta al vecino (por eso el try aparte).
+    if (pregunta && pregunta.trim()) {
+      try {
+        await sql`
+          INSERT INTO conversaciones (pregunta, respuesta, entendido)
+          VALUES (${pregunta.trim().slice(0, 500)}, ${respuesta}, ${respuesta !== NO_ENTENDI})`;
+      } catch (error) {
+        console.error("No pude guardar la conversación:", error);
+      }
+    }
+
     return Response.json({ pregunta, respuesta });
   } catch (error) {
     console.error(error); // aparece en PowerShell (o en los logs de Vercel)
