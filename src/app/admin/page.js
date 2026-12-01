@@ -3,6 +3,7 @@
 // Se entra en: /admin
 // OJO: no tiene contraseña, así que cualquiera con el link puede verla.
 
+import { Suspense } from "react";
 import { neon } from "@neondatabase/serverless";
 import { connection } from "next/server";
 import styles from "./admin.module.css";
@@ -16,7 +17,18 @@ function fechaLinda(f) {
   });
 }
 
-export default async function Admin({ searchParams }) {
+// La página en sí: dibuja el "marco" al instante y, adentro de <Suspense>,
+// carga las charlas. Mientras llegan de la base, muestra "Cargando…".
+// (Next.js exige este <Suspense> cuando una página busca datos en cada visita.)
+export default function Admin({ searchParams }) {
+  return (
+    <Suspense fallback={<main className={styles.pagina}><p className={styles.vacio}>Cargando conversaciones…</p></main>}>
+      <Conversaciones searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function Conversaciones({ searchParams }) {
   await connection(); // que busque las charlas en cada visita, no una sola vez al construir
   const params = await searchParams;
 
@@ -79,3 +91,4 @@ export default async function Admin({ searchParams }) {
     </main>
   );
 }
+
